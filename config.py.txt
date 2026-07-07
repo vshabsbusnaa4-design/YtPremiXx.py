@@ -1,0 +1,61 @@
+"""
+YouTube Premium Referral Bot - Configuration File
+"""
+
+import os
+from dataclasses import dataclass
+
+@dataclass
+class BotConfig:
+    """Main bot configuration"""
+    
+    # Bot Token from @BotFather
+    BOT_TOKEN: str = os.getenv("BOT_TOKEN", "8886128054:AAHYbJWaRCaGhTZ9BVJH8YLeWlPeFC4x0T0")
+    
+    # Admin Configuration
+    ADMIN_ID: int = int(os.getenv("ADMIN_ID", "7984167671"))
+    
+    # Force Join Channels
+    FORCE_JOIN_CHANNEL_1: str = os.getenv("FORCE_JOIN_CHANNEL_1", "@Shadowigcc")
+    FORCE_JOIN_CHANNEL_2: str = os.getenv("FORCE_JOIN_CHANNEL_2", "@snuked_zone")
+    
+    # Channel IDs for verification
+    CHANNEL_1_ID: str = os.getenv("CHANNEL_1_ID", "-1003982518208")
+    CHANNEL_2_ID: str = os.getenv("CHANNEL_2_ID", "-1004299939461")
+    
+    # Payout Channel
+    PAYOUT_CHANNEL_ID: int = int(os.getenv("PAYOUT_CHANNEL_ID", "-1003901638222"))
+    
+    # Support DM Link
+    SUPPORT_USERNAME: str = os.getenv("SUPPORT_USERNAME", "soldfunds")
+    
+    # Database Configuration
+    DATABASE_PATH: str = os.getenv("DATABASE_PATH", "bot/database/bot.db")
+    
+    # Referral Settings
+    REQUIRED_REFERRALS: int = 5
+    REWARD_NAME: str = "1 Month YouTube Premium"
+    
+    # Rate Limiting
+    RATE_LIMIT_SECONDS: int = 2
+    
+    # Broadcast Settings
+    BROADCAST_BATCH_SIZE: int = 30
+    BROADCAST_DELAY: float = 0.05
+
+config = BotConfig()
+
+DATABASE_CONFIG = {
+    "sqlite": {
+        "database": config.DATABASE_PATH
+    },
+    "postgresql": {
+        "host": os.getenv("DB_HOST", "localhost"),
+        "port": int(os.getenv("DB_PORT", "5432")),
+        "database": os.getenv("DB_NAME", "youtube_premium_bot"),
+        "user": os.getenv("DB_USER", "postgres"),
+        "password": os.getenv("DB_PASSWORD", "password")
+    }
+}
+
+USE_POSTGRES: bool = os.getenv("USE_POSTGRES", "False").lower() == "true"
